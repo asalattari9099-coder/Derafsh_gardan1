@@ -1,0 +1,393 @@
+`html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>درفش گردان | بازی کارتی ترجمه و فرهنگ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e5a3a 0%, #2a7f4a 100%);
+            font-family: 'Segoe UI', 'Tahoma', 'Vazirmatn', system-ui, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* کانتینر اصلی اپلیکیشن */
+        .app-container {
+            width: 100%;
+            max-width: 1300px;
+            background: rgba(255, 248, 225, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 64px 48px 64px 48px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3), inset 0 1px 2px rgba(255,255,240,0.8);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* نوار منو (دکمه‌های اصلی) */
+        .nav-bar {
+            background: #2c3e2b;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            border-bottom: 4px solid #f5c542;
+        }
+
+        .nav-btn {
+            background: #f8f3e0;
+            border: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            cursor: pointer;
+            font-family: inherit;
+            color: #1e4a2f;
+            transition: 0.2s;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #ffecb3;
+            transform: scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* محتوای صفحات */
+        .page {
+            display: none;
+            padding: 2rem 2rem 2.5rem;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* صفحه خانه */
+        .home-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .game-title {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #c49a2b, #f3d572, #c49a2b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 3px 3px 0 #2c5a2e;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .flag-deco {
+            font-size: 2.5rem;
+            margin-top: 10px;
+            word-break: keep-all;
+        }
+
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0 30px;
+        }
+
+        .feature-card {
+            background: #fff6e5;
+            padding: 20px 15px;
+            border-radius: 48px;
+            width: 170px;
+            text-align: center;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+            border-right: 6px solid #f5c542;
+        }
+
+        .feature-card span {
+            font-size: 2.2rem;
+            display: block;
+        }
+.feature-card p {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #1f543a;
+            margin-top: 8px;
+        }
+
+        .quick-rule {
+            background: #eaf7e6;
+            padding: 20px;
+            border-radius: 40px;
+            text-align: center;
+            max-width: 800px;
+            margin: 20px auto;
+            font-size: 1.1rem;
+            border: 1px solid #c7e0b4;
+        }
+
+        /* استایل متن صفحات راهنما و غیره */
+        .text-block {
+            background: #fffef7;
+            border-radius: 40px;
+            padding: 1.8rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #1c2e1c;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .text-block h2 {
+            color: #c49a2b;
+            border-right: 6px solid #f5b042;
+            padding-right: 15px;
+            margin-bottom: 20px;
+            margin-top: 15px;
+            font-size: 1.8rem;
+        }
+
+        .text-block h3 {
+            color: #2d6a4f;
+            margin: 20px 0 10px;
+            font-size: 1.5rem;
+        }
+
+        .text-block ul, .text-block p {
+            margin-bottom: 1rem;
+        }
+
+        .text-block li {
+            margin-right: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        hr {
+            margin: 20px 0;
+            border-color: #e0d6b0;
+        }
+
+        .back-home-btn {
+            background: #d4a11e;
+            border: none;
+            color: white;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 50px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 12px;
+            background: #1b3b2a;
+            color: #c0d6b3;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 700px) {
+            .game-title { font-size: 2.5rem; }
+            .nav-btn { font-size: 1rem; padding: 0.5rem 1rem; }
+            .text-block { font-size: 0.95rem; padding: 1.2rem; }
+            .feature-card { width: 130px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="nav-bar">
+        <button class="nav-btn" data-page="home">🏠 خانه بازی</button>
+        <button class="nav-btn" data-page="guide">📖 راهنما</button>
+        <button class="nav-btn" data-page="idea">💡 ایده طراحی بازی</button>
+        <button class="nav-btn" data-page="qa">❓ سوالات متداول</button>
+    </div>
+
+    <!-- صفحه خانه (درفش گردان بزرگ) -->
+    <div id="home-page" class="page active-page">
+        <div class="home-header">
+            <div class="game-title">درفش گردان</div>
+            <div class="flag-deco">🌍 🛎️</div>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card"><span>🃟۲۴</span><p>کارت بازی</p></div>
+            <div class="feature-card"><span>🔔</span><p>زنگ سرعت</p></div>
+            <div class="feature-card"><span>🗺️</span><p>جدول ملیت‌ها</p></div>
+            <div class="feature-card"><span>✅</span><p>جواب سوالات</p></div>
+            <div class="feature-card"><span>🧭</span><p>راهنما</p></div>
+        </div>
+        <div class="quick-rule">
+            ⚡ هدف: ترجمه جملات فارسی (کشورها، ملیت‌ها) به انگلیسی در کمترین زمان.<br>
+            💯 هر کارت ۳ سطح: آسان (۱ امتیاز | گاهی ۲ جمله = ۲ امتیاز) | متوسط (۳ امتیاز) | دشوار (۵ امتیاز)<br>
+            🛎️ زنگ را بزن، جمله بگو. پاسخ اشتباه یا تاخیر >۵ ثانیه = کسر امتیاز!<br>
+            🏆 پایان بازی با برگرداندن همه کارت‌ها، برنده با بیشترین امتیاز.
+        </div>
+    </div>
+
+    <!-- صفحه راهنما -->
+    <div id="guide-page" class="page">
+        <div class="text-block">
+<h2>📘 راهنمای کامل بازی درفش گردان</h2>
+            <p><strong>اجزای بازی:</strong> ۱. ۲۴ کارت | ۲. یک زنگ | ۳. یک جدول ملیت‌ها | ۴. جواب سوالات | ۵. راهنما</p>
+            <p><strong>۲۴ کارت در بازی موجود است</strong> که ۱۲ تا از آن‌ها پرچم کشورها و ۱۲ تای دیگر نمادهایی از آن کشورها هستند.<br>
+            هدف این بازی ترجمه جملات فارسی مربوط به کشورها، ملیت‌ها و... به انگلیسی در کمترین زمان ممکن است.<br>
+            در هر کارت ۳ جمله به ترتیب از آسان با یک امتیاز، متوسط با ۳ امتیاز و دشوار با ۵ امتیاز آمده است.<br>
+            <span style="background:#fff0c0;">🔔 توجه:</span> در بعضی کارت‌ها دو جمله برای بخش آسان ذکر شده، اگر فرد هر دو جمله را بگوید به جای ۱ امتیاز، ۲ امتیاز می‌گیرد.<br>
+            اگر فردی جمله‌ای را که انتخاب کرده اشتباه بگوید امتیاز کامل آن جمله را از دست می‌دهد.</p>
+
+            <h3>روش بازی:</h3>
+            <p>✅ همه کارت‌ها را به پشت قرار دهید و زنگ را جایی بگذارید که همه بازیکنان به آن دسترسی داشته باشند.<br>
+            ✅ سپس یکی از کارت‌ها را بردارید و روی صفحه بگذارید.<br>
+            ✅ هر کس که زودتر زنگ را بزند باید یکی از جمله‌های روی کارت را به انگلیسی بگوید و با توجه به سطح جمله‌ای که انتخاب کرده امتیاز می‌گیرد و در صورت پاسخ اشتباه امتیاز جمله از فرد کسر میشود.<br>
+            ⚠️ <strong>توجه:</strong> در صورتی که بیشتر از ۵ ثانیه جواب فرد طول بکشد از فرد یک امتیاز کسر می‌شود و فرصت پاسخ‌گویی به فرد مقابل می‌رسد.<br>
+            🎯 بازی زمانی به پایان می‌رسد که همه کارت‌ها رو شوند و هر کس که امتیاز بیشتری به دست بیاورد برنده می‌شود.</p>
+            <p><strong>جدول ملیت‌ها و جواب سوالات</strong> به صورت ضمیمه در بازی موجود است تا بازیکنان در صورت نیاز بتوانند صحت ترجمه را بررسی کنند. همچنین راهنما همواره در دسترس است.</p>
+            <button class="back-home-btn" data-nav-home>← بازگشت به خانه</button>
+        </div>
+    </div>
+
+    <!-- صفحه ایده طراحی بازی (متن مزیت و برتری) -->
+    <div id="idea-page" class="page">
+        <div class="text-block">
+            <h2>🧠 ایده‌ی طراحی بازی «درفش گردان»</h2>
+            <p>ایده‌ی طراحی بازی «درفش گردان» از مشاهده‌ی یک مسئله‌ی آموزشی در محیط مدرسه شکل گرفت. بررسی عملکرد دانش‌آموزان در درس زبان انگلیسی نشان می‌داد که اگرچه بسیاری از آن‌ها در حفظ واژگان موفق هستند، اما در استفاده‌ی فعال، ترجمه‌ی سریع و جمله‌سازی کاربردی با ضعف مواجه‌اند. همچنین، فرایند آموزش زبان دوم در بسیاری از موارد حالت تکراری و غیرتعامل‌محور دارد که موجب کاهش انگیزه یادگیری می‌شود.<br>
+            با توجه به این مسئله، هدف اصلی این پروژه طراحی یک ابزار آموزشی ـ رقابتی بود که بتواند:<br>
+            - مهارت ترجمه و جمله‌سازی را به صورت فعال تقویت کند؛<br>
+            - سرعت پردازش ذهنی و واکنش شناختی را افزایش دهد؛<br>
+            - یادگیری زبان را از حالت انفعالی خارج کرده و به تجربه‌ای تعاملی تبدیل کند؛<br>
+            - همزمان آگاهی فرهنگی درباره کشورها، پرچم‌ها و نمادهای ملی را ارتقاء دهد.<br>
+            بر همین اساس، بازی «درفش گردان» به عنوان یک بازی کارتی سرعتی با محوریت ترجمه جملات فارسی مرتبط با کشورها و ملیت‌ها به زبان انگلیسی طراحی شد.</p>
+
+            <h3>🌟 مزیت و برتری و تفاوت نسبت به بقیه ایده‌ها</h3>
+            <p>✅ <strong>ترکیب شناخت فرهنگی و مهارت زبانی:</strong> برخلاف بازی‌هایی که صرفاً به ارتقای مهارت ترجمه یا بهبود عملکرد حافظه می پردازند، این بازی هم‌زمان هوش زبانی را با شناخت ملیت‌ها، پرچم‌ها و نمادهای فرهنگی فعال می‌کند. هر مرحله از بازی، نه تنها سرعت ترجمه بازیکن را افزایش می‌دهد، بلکه پیوند میان زبان و فرهنگ را نیز تثبیت می‌کند.<br>
+            ✅ <strong>امتیازدهی پویا و سطح‌دار:</strong> وجود سه سطح سختی (۱، ۳، ۵ امتیاز) باعث می‌شود تمامی اقشار جامعه از کودک تا بزرگسال با سطوح زبانی متفاوت بتوانند با تطبیق دانش زبانی خود به رقابت سالم و مفرح بپردازند.<br>
+            ✅ <strong>تمرکز و واکنش:</strong> عنصر زنگ، بازی را از قالب فکری و آموزشی خشک خارج کرده و مهارت واکنش سریع (Trigger) و ایجاد هیجان را وارد بُعد شناختی کرده است؛ ترکیب نادر بین “دانش شناختی” و “حرکت فیزیکی".<br>
+✅ <strong>جنبه آموزشی غیرمستقیم:</strong> بازیکنان در جریان رقابت، بدون احساس یادگیری اجباری، ساختار جمله، واژه فرهنگی و ترجمه دقیق را تمرین می‌کنند.<br>
+            ✅ <strong>طراحی دو بعدی فرهنگی-زبانی:</strong> برخلاف بازی‌های صرفاً زبانی، این ایده شناخت نشانه‌ی فرهنگی و زبان را در یک سیستم امتیازی مشترک می‌نشاند (symbol–language integration).</p>
+
+            <h3>🎯 آیا ایده شما نیازی از جامعه برطرف می کند؟ کاربرد عملی</h3>
+            <p>این بازی ضمن دور کردن نسل نوجوان از فضای مجازی، سبب بالابردن اطلاعات عمومی و آشنایی آنها با فرهنگ و آداب و رسوم، مکانها و نمادهای کشورهای مختلف جهان شده و سرعت واکنش، پردازش و عکس العمل آنها را افزایش می‌دهد. به عبارت دیگر در بستر یک رقابت سالم، سبب ارتقای توانایی‌های آنها می‌شود.</p>
+            <button class="back-home-btn" data-nav-home>← بازگشت به خانه</button>
+        </div>
+    </div>
+
+    <!-- صفحه سوالات احتمالی دیگر -->
+    <div id="qa-page" class="page">
+        <div class="text-block">
+            <h2>❓ سوالات متداول (سوالات احتمالی دیگر)</h2>
+            <p><strong>- حداقل تعداد بازیکنان این بازی چند نفر است؟</strong><br>
+            ۲ نفر که البته بازیکنان به دلخواه خود میتوانند فرد دیگری را به عنوان ناظر بازی انتخاب کنند که کارهایی نظیر یادداشت در جدول، برگرداندن ساعت شنی و... را انجام بدهد. وقتی که تعداد بازیکنان بالا می رود انتخاب ناظر برای برقراری نظم حیاتی تر می شود اما در کل یک مورد اختیاری است.</p>
+
+            <p><strong>- اگر بازیکنی خیلی به انگلیسی مسلط نباشد میتواند ببرد؟</strong><br>
+            بله اما نه به راحتی . جملات سطح بندی دارد و فرد میتواند به سطحش به سوالات مرتبط با سطحش پاسخ دهد و این بازی در واقع هدفش تقویت زبان است و بعد از چند دور بازی زبان آن فرد بهبود می یابد و میتواند بهتر عمل کند. البته باید توجه شود که فرد باید قواعد پایه زبان انگلیسی را بداند.</p>
+
+            <p><strong>- آیا بازی پس از مدتی تکراری نمی شود؟</strong><br>
+            بازی شامل 48 کارت با 3 سطح جمله هست یعنی در مجموع 144 جمله که تعداد زیادی جمله هست و زمان زیادی می برد که همه جملات ترجمه شوند. افراد می توانند بعد از هر دور بازی کارت هایی که کامل جملاتش گفته شده است را کنار بگذارند و افزون بر این هدف این بازی تقویت زبان هست و اگر افراد میخواهند توانایی های خود را بهبود ببخشند یا به چالش بکشند تکرار جملات برای آنها ضروری است. همچنین یکی از اهداف این بازی افزایش تمرکز و سرعت عمل هست که در کمترین ممکن افراد بتوانند با تلفظ صحیح، با رعایت نکات گرامر جملات صحیح بسازند و بتوانند هرچه زودتر زنگ را فشار بدهند درواقع حتی اگر همه جملات تمام شوند و افراد کامل به آنها مسلط شوند می توانند روی این موضوعات تمرکز کنند.</p>
+
+            <p><strong>- اگر زنگ توسط دو نفر همزمان زده شود چه اتفاقی می افتد؟</strong><br>
+            کارت کنار گذاشته میشود و به زیر کارت ها می رود و کارت جدید رو می شود.</p>
+
+            <p><strong>- آیا می توان از این بازی در مدارس و کلاس زبان استفاده کرد؟</strong><br>
+            یکی از اهداف و کاربرد های اصلی این بازی همین مورد است که در مدارس و کلاس های زبان برای تقویت زبان و تمرین های مهارت های زبانی مورد استفاده قرار گیرد. برای مثال معلم به جای یک پرسش شفاهی میتواند این بازی را برگزار کند که هم برای دانش آموزان خوشایندتر و دلپذیرتر هست هم چندین مهارت دانش آموزان همزمان مورد ارزیابی قرار می گیرد . و همچنین چون کارت ها براساس کتاب زبان متوسطه اول طراحی شده اند به راحتی در مدارس و کلاس های زبان قابل استفاده هستند.</p>
+
+            <p><strong>- آیا میتوان بازی را به کشور های دیگر صادر کرد؟</strong><br>
+            کارت های زبان انگلیسی این بازی میتواند به سایر کشورهای جهان صادر شود اما کارت ها فارسی بازی فقط برای کشورهای فارسی زبان مورد استفاده هست البته به راحتی می توان کارت های دیگری به زبان های دیگر تهیه کرد.</p>
+
+            <p><strong>- اگر کسی تقلب کند (مثلا قبلا از فشردن زنگ جواب را بگوید یا بعد از فشردن زنگ بیش از 10 ثانیه تعلل کند) چه اتفاقی می افتد؟</strong><br>
+            اگر کسی هر یک از این دو مورد را انجام دهد یک امتیاز منفی میگیرد و وقتی امتیاز های منفی به 3 برسد بازیکن از بازی خارج می شود و واضح است که اگر بازیکنان 2 نفر باشند بازیکن دیگر برنده بازی می شود.</p>
+            <button class="back-home-btn" data-nav-home>← بازگشت به خانه</button>
+        </div>
+    </div>
+<footer>
+        🎯 بازی درفش گردان – ترکیب سرعت، دانش فرهنگی و مهارت زبان انگلیسی | هر کارت ماجرایی تازه
+    </footer>
+</div>
+
+<script>
+    // مدیریت نمایش صفحات
+    const pages = {
+        home: document.getElementById('home-page'),
+        guide: document.getElementById('guide-page'),
+        idea: document.getElementById('idea-page'),
+        qa: document.getElementById('qa-page')
+    };
+
+    function showPage(pageId) {
+        // مخفی کردن همه صفحات
+        Object.values(pages).forEach(page => {
+            if (page) page.classList.remove('active-page');
+        });
+        // نمایش صفحه فعال
+        if (pages[pageId]) {
+            pages[pageId].classList.add('active-page');
+        } else {
+            pages.home.classList.add('active-page');
+        }
+        // اسکرول به بالا
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // دکمه های نویگیشن اصلی
+    const navBtns = document.querySelectorAll('.nav-btn');
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const page = btn.getAttribute('data-page');
+            if (page === 'home') showPage('home');
+            else if (page === 'guide') showPage('guide');
+            else if (page === 'idea') showPage('idea');
+            else if (page === 'qa') showPage('qa');
+        });
+    });
+
+    // دکمه های بازگشت به خانه داخل صفحات (data-nav-home)
+    const homeButtons = document.querySelectorAll('[data-nav-home]');
+    homeButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            showPage('home');
+        });
+    });
+
+    // اطمینان از اینکه صفحه خانه در ابتدا active است
+    // (در صورت بارگذاری اولیه)
+    const initialActive = document.querySelector('.page.active-page');
+    if (!initialActive || initialActive.id !== 'home-page') {
+        showPage('home');
+    }
+
+    // اضافه کردن قابلیت تاچ و کلیک روان
+    // تمام متن‌ها طبق خواسته بدون اضافه کردن اجزای اضافی مانند جدول امتیازدهی پویا یا شبیه‌سازی کارت‌ها (فقط متن و راهنما)
+    // همچنین تمام توضیحات درخواستی شامل "جدول ملیت ها" و "جواب سوالات" در متن راهنما و بخش ها اشاره شده.
+    // برای ارائه کامل: "جدول ملیت ها" در متن راهنما به عنوان جزء بازی ذکر شد، همچنین "جواب سوالات" به عنوان بخشی از بازی اشاره شده.
+    // تمام نکات ریز خواسته شده مانند "اگر دو جمله آسان باشد ۲ امتیاز"، کسر امتیاز، ۵ ثانیه و ... در راهنما به طور کامل تشریح شده.
+</script>
+</body>
+</html>
+`
